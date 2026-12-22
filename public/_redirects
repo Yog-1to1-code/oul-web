@@ -1,0 +1,4 @@
+# Clean URLs are served folder-index style (/artists/ -> /artists/index.html).
+# Legacy .html URLs redirect to their clean equivalents.
+/artists.html /artists/ 301
+/spaces.html /spaces/ 301

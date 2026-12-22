@@ -26,9 +26,21 @@ npm run preview # serves dist/ locally
 
 ## Deploy (Cloudflare Pages)
 
-- Build command: `npm run build`
-- Build output directory: `dist`
-- No environment variables required.
+Set these exactly in the Pages project's build settings — if the output
+directory is anything other than `dist`, Pages serves the unbuilt source
+HTML (raw, unstyled):
+
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+
+No environment variables required. Node 20.19+ is required by Vite 7;
+`.nvmrc` (22) and the `engines` field in `package.json` pin this for
+Cloudflare's build image. CSS/JS are bundled by Vite from `src/main.ts`
+(`import "./main.css"`) and referenced root-relative (`/assets/…`) thanks
+to `base: "/"` in `vite.config.ts`; all three HTML entry points are
+declared in `build.rollupOptions.input`, so `dist/` contains
+`index.html`, `artists/index.html`, and `spaces/index.html` (clean URLs,
+plus `public/_redirects` for legacy `.html` URLs).
 
 ## Before launch — two slots to fill
 
