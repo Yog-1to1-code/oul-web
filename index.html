@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="oul — a breeze in chaos. A pure-black, audio-only sanctuary for independent artists and the people who listen slowly. No vanity metrics."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>oul — a breeze in chaos</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="/" aria-label="oul — home">oul<span>.</span></a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/" aria-current="page">Home</a>
+          <a href="/artists">Artists</a>
+          <a href="/spaces">Quiet Spaces</a>
+          <a href="#download">Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <p class="eyebrow">A breeze in chaos</p>
+        <h1>Quiet music,<br />for <span class="serif">slow nights</span><span class="amber-dot">.</span></h1>
+        <p class="lede">
+          oul is a small, audio-only sanctuary — pure black, unhurried, and
+          built around independent voices. No feeds shouting at you. No
+          numbers performing for you. Just a record, a room, and the line
+          that stayed with you.
+        </p>
+        <div class="button-row">
+          <!-- TODO: point href at the live Google Play listing once published. -->
+          <a class="button" href="#download">Get the app</a>
+          <a class="button ghost" href="/artists">Are you an artist?</a>
+        </div>
+
+        <!-- Mood dial preview: a quiet replica of the in-app Room dial. -->
+        <div class="dial" aria-label="Preview of the Room mood dial">
+          <div class="dial-head">
+            <span>How does the night feel?</span>
+            <output data-mood-output for="mood-dial">NEUTRAL · 25%</output>
+          </div>
+          <label class="sr-only" for="mood-dial">Preview the mood dial, from low to radiant</label>
+          <input id="mood-dial" data-mood-dial type="range" min="0" max="100" value="25" />
+          <div class="dial-labels" aria-hidden="true"><span>Low</span><span>Neutral</span><span>Radiant</span></div>
+          <p class="small-note">In the app, this dial sets the night's mood and the Room reshapes itself around it — instantly, with no search box to argue with.</p>
+        </div>
+      </section>
+
+      <!-- The four tabs -->
+      <section aria-labelledby="tabs-heading">
+        <p class="eyebrow">Four rooms, one quiet house</p>
+        <h2 id="tabs-heading">Inside <span class="serif">oul</span></h2>
+        <p class="body-copy">
+          Everything is audio. There is no video feed, no comment thread, and
+          no public scoreboard — only four small places to be.
+        </p>
+
+        <div class="tab-list" role="tablist" aria-label="Preview of the four tabs">
+          <button type="button" role="tab" data-tab-target="room" aria-selected="true">Room</button>
+          <button type="button" role="tab" data-tab-target="following" aria-selected="false">Following</button>
+          <button type="button" role="tab" data-tab-target="saved" aria-selected="false">Saved</button>
+          <button type="button" role="tab" data-tab-target="you" aria-selected="false">You</button>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="room" role="tabpanel">
+          <h3>Room — <span class="serif">how tonight feels</span></h3>
+          <p>
+            You arrive not knowing what you want to search for. Set the mood
+            dial, and the Room offers songs that match how the night already
+            feels. Between every track: a breath of 1.5 seconds of pure
+            silence — never jarring, never rushed.
+          </p>
+        </div>
+        <div class="tab-panel" data-tab-panel="following" role="tabpanel" hidden>
+          <h3>Following — <span class="serif">the Soul Line</span></h3>
+          <p>
+            Walk alongside the singers you care about. Each artist's page is a
+            single chronological thread — hollow circles for raw sketches, a
+            solid amber dot for a finished release — so you can watch a song
+            travel from seed to bloom.
+          </p>
+        </div>
+        <div class="tab-panel" data-tab-panel="saved" role="tabpanel" hidden>
+          <h3>Saved — <span class="serif">moments that stayed</span></h3>
+          <p>
+            While listening, tap ±3s when a lyric hits you. That six-second
+            window — the felt line beside it — is kept, privately, like a
+            pressed flower. Replay the moment, or drift from it into the
+            whole song.
+          </p>
+        </div>
+        <div class="tab-panel" data-tab-panel="you" role="tabpanel" hidden>
+          <h3>You — <span class="serif">reflection, cafés, gratitude</span></h3>
+          <p>
+            Your private corner: a quiet year in review, the live radio of
+            nearby Quiet Spaces, and your Thankings ledger — the gratitude
+            you have sent, kept as memory rather than receipts.
+          </p>
+        </div>
+
+        <!-- Phone mock: mini-player + tab bar -->
+        <div class="phone" aria-hidden="true">
+          <div class="phone-row">
+            <div class="poster"></div>
+            <div class="meta">
+              <strong>Rain, forgetting morning</strong>
+              <span>A raw · 2:14</span>
+            </div>
+          </div>
+          <div class="phone-row">
+            <div class="poster"></div>
+            <div class="meta">
+              <span class="lyric">&ldquo;and the rain forgot to stop before morning…&rdquo;</span>
+            </div>
+          </div>
+          <div class="mini-player">
+            <div class="poster"></div>
+            <span class="title">Rain, forgetting morning — Gini</span>
+            <button type="button" class="icon-btn" data-pin aria-pressed="false" aria-label="Pin this ±3s moment" tabindex="-1">♡ ±3s</button>
+            <span class="icon-btn">₹</span>
+            <span class="icon-btn">▶</span>
+          </div>
+          <div class="tab-bar">
+            <span class="active">Room</span><span>Following</span><span>Saved</span><span>You</span>
+          </div>
+        </div>
+        <p class="small-note" style="text-align:center">A glimpse only — the real thing is quieter.</p>
+      </section>
+
+      <!-- Philosophy -->
+      <section aria-labelledby="philosophy-heading">
+        <p class="eyebrow">Why oul exists</p>
+        <h2 id="philosophy-heading">A breeze in <span class="serif">chaos</span></h2>
+        <ul class="principles">
+          <li>
+            <span class="num">i.</span>
+            <p><strong>Audio-only.</strong> oul is for listening, not watching. Nothing autoplay-videos at you; a voice, a flute, a guitar sketch arrives as sound and stays sound.</p>
+          </li>
+          <li>
+            <span class="num">ii.</span>
+            <p><strong>Zero vanity metrics.</strong> No public play counts. No like counts. No follower counts. No comment boxes to perform in. What matters here happens privately — a pin, a replay, a thank-you.</p>
+          </li>
+          <li>
+            <span class="num">iii.</span>
+            <p><strong>Unhurried by design.</strong> Silence between songs, raw moments that are allowed to be unfinished, and a catalogue that grows by invitation rather than algorithm.</p>
+          </li>
+          <li>
+            <span class="num">iv.</span>
+            <p><strong>Gratitude, quietly.</strong> When a line keeps you company on a late train home, you can say so with a small ₹ thank-you and a private note — remembered as a moment, not a transaction feed.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Download slot -->
+      <section id="download" aria-labelledby="download-heading">
+        <p class="eyebrow">Begin listening</p>
+        <h2 id="download-heading">Take <span class="serif">oul</span> with you</h2>
+        <div class="download-box">
+          <p>
+            oul for Android. Direct, small, and free of trackers. Choose
+            whichever door you prefer — the silence is the same on both sides.
+          </p>
+          <div class="button-row">
+            <!-- TODO(download slot): replace href="#" with the live Google Play listing URL. -->
+            <a class="button" href="#" aria-disabled="true">Get it on Google Play</a>
+            <!-- TODO(download slot): drop the APK at public/oul.apk (served as /oul.apk), or replace this href with its hosted URL. -->
+            <a class="button ghost" href="/oul.apk">Download the APK directly</a>
+          </div>
+          <p class="small-note">Android only, for now. iOS is not promised and not rushed.</p>
+        </div>
+        <div class="button-row">
+          <a class="button ghost" href="/artists">Artists — read the Covenant</a>
+          <a class="button ghost" href="/spaces">Cafés — become a Quiet Space</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>oul — a breeze in chaos</span>
+        <nav aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/artists">Artists</a>
+          <a href="/spaces">Quiet Spaces</a>
+        </nav>
+        <span>© <span data-year>2026</span> oul</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

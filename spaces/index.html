@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="oul Space for independent cafés — licensing-cleared evening audio for quiet rooms, a live listen-in for guests, and a small plaque on the counter. For cafés, not chains."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Quiet Spaces — oul Space for cafés</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="/" aria-label="oul — home">oul<span>.</span></a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/artists">Artists</a>
+          <a href="/spaces" aria-current="page">Quiet Spaces</a>
+          <a href="/#download">Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <p class="eyebrow">For independent cafés</p>
+        <h1>Become an <span class="serif">oul Space</span></h1>
+        <p class="lede">
+          Evening audio your guests can lean into — and then take home with
+          them. Independent songs, played through your room, and heard again
+          later by the same person, quietly, in the app.
+        </p>
+        <p class="body-copy">
+          An oul Space is a café that chooses a calmer evening: one shared,
+          licensing-cleared listening programme for the room, listed in the
+          app's Quiet Space directory, and marked — discreetly — by a small
+          plaque on the counter. No shouty branding. No algorithm deciding
+          your atmosphere.
+        </p>
+        <div class="button-row">
+          <a class="button" href="#enquire">Enquire for your café</a>
+          <a class="button ghost" href="/#download">Hear it first</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="how-heading">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-heading">Three quiet <span class="serif">steps</span></h2>
+        <div class="grid three">
+          <div class="card">
+            <span class="num">i.</span>
+            <h3>The evening programme</h3>
+            <p>
+              Each evening plays a scheduled set of independent oul artists,
+              sequenced for a room settling in — licensing-cleared for
+              in-store listening, with the natural 1.5-second silence between
+              tracks kept intact.
+            </p>
+          </div>
+          <div class="card">
+            <span class="num">ii.</span>
+            <h3>The counter plaque</h3>
+            <p>
+              A small, dark plaque by the counter says this is an oul Space
+              and how to listen along. Guests scan nothing, sign up for
+              nothing — they simply know the room is listening on purpose.
+            </p>
+          </div>
+          <div class="card">
+            <span class="num">iii.</span>
+            <h3>The way home</h3>
+            <p>
+              In the app, your café gets its own page: its name, its street,
+              what's playing now, and tonight's queue. A guest who heard a
+              song over tea can find it again that night — and thank the
+              artist directly.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="guests-heading">
+        <p class="eyebrow">What guests experience</p>
+        <h2 id="guests-heading">In the room, <span class="serif">then in the app</span></h2>
+        <div class="grid two">
+          <div class="card">
+            <h3>In your café</h3>
+            <p>
+              A consistent, unhurried evening sound you don't have to
+              curate, skip through, or apologise for. Conversations stay
+              possible; nobody's playlist roulette breaks the mood midway
+              through a refill.
+            </p>
+          </div>
+          <div class="card">
+            <h3>On their way home</h3>
+            <p>
+              The Quiet Space directory groups cafés by city. Tapping yours
+              opens a live page — <span class="serif">Now Playing</span>,
+              synced to your room's real clock, and
+              <span class="serif">Tonight in the Space</span>, the evening
+              still to come — with a Direction button for anyone who wants
+              to return tomorrow.
+            </p>
+          </div>
+        </div>
+
+        <blockquote>
+          The best evenings in a café are the ones nobody has to work to
+          make quiet. The music simply agrees to be there.
+        </blockquote>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>For the artists</h3>
+            <p>
+              Your room becomes somewhere their songs are actually listened
+              to — together, in full, in public — rather than competing with
+              a feed. Artists whose work plays in Spaces remain paid through
+              the same transparent gratitude system as everywhere else on oul.
+            </p>
+          </div>
+          <div class="card">
+            <h3>For your café</h3>
+            <p>
+              A listing in the directory that says something true about the
+              room: independent music, an evening taken slowly, a counter
+              plaque that regulars learn to look for. We invite a small
+              number of cafés at a time so each Space stays personal.
+            </p>
+          </div>
+        </div>
+        <p class="small-note">
+          Licensing terms, fees, and what's included are covered plainly in
+          the enquiry reply — before you commit to anything.
+        </p>
+      </section>
+
+      <section id="enquire" aria-labelledby="enquire-heading">
+        <p class="eyebrow">Say hello</p>
+        <h2 id="enquire-heading">Enquire about <span class="serif">your space</span></h2>
+        <p class="body-copy">
+          Tell us about the room. If it sounds like a fit — independent,
+          unhurried, evenings worth slowing down for — we'll reply with the
+          full details and arrange a conversation.
+        </p>
+
+        <!--
+          Café enquiry form. To receive submissions, set data-endpoint to a
+          Forms/Worker endpoint accepting a JSON POST (see src/main.ts).
+          Until then the form confirms on-page only and sends nothing.
+        -->
+        <form data-form data-endpoint="" data-success="Thank you — we'll be in touch about your space, quietly and soon.">
+          <div class="field">
+            <label for="cafe-name">Café name</label>
+            <input id="cafe-name" name="cafe_name" type="text" autocomplete="organization" required />
+          </div>
+          <div class="field">
+            <label for="cafe-city">City</label>
+            <input id="cafe-city" name="city" type="text" autocomplete="address-level2" required />
+          </div>
+          <div class="field">
+            <label for="cafe-contact">Your name</label>
+            <input id="cafe-contact" name="contact_name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="cafe-email">Email</label>
+            <input id="cafe-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="cafe-note">About the room <span style="color:var(--faint)">(optional)</span></label>
+            <textarea id="cafe-note" name="note" placeholder="How many seats, what your evenings feel like, anything you already play…"></textarea>
+          </div>
+          <p class="form-status" role="status"></p>
+          <div>
+            <button class="button" type="submit">Enquire about becoming a Space</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>oul — a breeze in chaos</span>
+        <nav aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/artists">Artists</a>
+          <a href="/spaces">Quiet Spaces</a>
+        </nav>
+        <span>© <span data-year>2026</span> oul</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

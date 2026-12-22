@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="The oul Artist Covenant — a calm letter on permanence, raw moments between 15 seconds and 3 minutes, lossless quality, and requesting an invitation to share your work on oul."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Artists — the Covenant · oul</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="/" aria-label="oul — home">oul<span>.</span></a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/artists" aria-current="page">Artists</a>
+          <a href="/spaces">Quiet Spaces</a>
+          <a href="/#download">Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <p class="eyebrow">For independent artists</p>
+        <h1>The Artist <span class="serif">Covenant</span></h1>
+
+        <div class="letter">
+          <p class="salutation">Dear artist,</p>
+          <p>
+            oul is invitation-only, on purpose. We would rather grow slowly
+            with a handful of voices we truly believe in than fill a catalogue
+            with whoever shouted loudest this week. This letter is the whole
+            agreement: read it gently, and if it sounds like home, request an
+            invitation below.
+          </p>
+          <blockquote>
+            Your raw moments are not content. They are the seed of the song —
+            and people here stay to watch it bloom.
+          </blockquote>
+        </div>
+
+        <ul class="principles">
+          <li>
+            <span class="num">i.</span>
+            <p><strong>Permanence.</strong> What you share on oul stays on oul. Your Soul Line — raws beside releases, in the order you made them — is a thread listeners can walk back along, years later. We do not churn your past work to feed a &ldquo;freshness&rdquo; ranking.</p>
+          </li>
+          <li>
+            <span class="num">ii.</span>
+            <p><strong>No 24-hour stories.</strong> Nothing here disappears at midnight to manufacture urgency. A hum recorded on a Tuesday is still there, honestly dated, when someone finds it in December.</p>
+          </li>
+          <li>
+            <span class="num">iii.</span>
+            <p><strong>Raw bounds: 15 seconds to 3 minutes.</strong> A raw is a sketch, not a demo reel — a voice note, a flute phrase, a guitar idea, a hum. Long enough to hold a feeling; short enough to stay raw. Finished releases are not bound by this limit.</p>
+          </li>
+          <li>
+            <span class="num">iv.</span>
+            <p><strong>Lossless quality.</strong> Upload the best version you have. Masters are kept and served without lossy squeezing — what you recorded is what your listener hears, down to the room tone.</p>
+          </li>
+          <li>
+            <span class="num">v.</span>
+            <p><strong>Zero vanity metrics.</strong> No public play counts, like counts, or follower counts will ever be attached to your work, and there is nowhere for strangers to perform at you below it. The only numbers that exist are private and kind: who pinned a moment, who stayed to the end, who said thank-you.</p>
+          </li>
+          <li>
+            <span class="num">vi.</span>
+            <p><strong>Gratitude, transparently.</strong> Listeners may send small ₹ thankings with a private note. Fees and payout terms are stated plainly in the app before anyone sends a rupee — never sprung at checkout, never hidden in a ledger nobody can read.</p>
+          </li>
+        </ul>
+
+        <div class="letter" style="margin-top:2rem">
+          <p>
+            That is all. No growth hacks, no posting schedule, no &ldquo;engage
+            your audience&rdquo;. Make the thing, share the seed, finish the
+            song when it's finished. We will keep the room quiet.
+          </p>
+          <p class="sign">— with you, slowly,<br />oul</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="invite-heading">
+        <p class="eyebrow">Request an invitation</p>
+        <h2 id="invite-heading">Tell us <span class="serif">who you are</span></h2>
+        <p class="body-copy">
+          A few honest lines are worth more than a polished pitch. We read
+          every request ourselves, in order, and reply to every one — yes or
+          not yet.
+        </p>
+
+        <!--
+          Invite request form. To receive submissions, set data-endpoint to a
+          Forms/Worker endpoint accepting a JSON POST (see src/main.ts).
+          Until then the form confirms on-page only and sends nothing.
+        -->
+        <form data-form data-endpoint="" data-success="Thank you — your request is with us. We read every note slowly, and we will reply.">
+          <div class="field">
+            <label for="artist-name">Your name, as you'd like it shown</label>
+            <input id="artist-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="artist-email">Email</label>
+            <input id="artist-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="artist-city">City <span style="color:var(--faint)">(optional)</span></label>
+            <input id="artist-city" name="city" type="text" autocomplete="address-level2" />
+          </div>
+          <div class="field">
+            <label for="artist-form">What do you make, mostly?</label>
+            <select id="artist-form" name="primary_form" required>
+              <option value="">Choose one…</option>
+              <option value="voice">Voice — singing</option>
+              <option value="flute">Flute / winds</option>
+              <option value="guitar">Guitar sketches</option>
+              <option value="other-instrument">Another instrument</option>
+              <option value="spoken">Spoken word / poetry</option>
+              <option value="mixed">A little of everything</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="artist-sample">A link where we can listen <span style="color:var(--faint)">(optional)</span></label>
+            <input id="artist-sample" name="sample_url" type="url" placeholder="https://…" />
+            <p class="hint">Anywhere we can hear you as you are — finished or unfinished.</p>
+          </div>
+          <div class="field">
+            <label for="artist-note">Anything you'd like us to know <span style="color:var(--faint)">(optional)</span></label>
+            <textarea id="artist-note" name="note" placeholder="Where the songs come from, what you're working toward…"></textarea>
+          </div>
+          <label class="check">
+            <input type="checkbox" name="covenant_acknowledged" value="yes" required />
+            <span>I've read the Covenant above — permanence, no disappearing stories, raws between 15 seconds and 3 minutes, lossless uploads. I understand what I share on oul stays.</span>
+          </label>
+          <p class="form-status" role="status"></p>
+          <div>
+            <button class="button" type="submit">Request an invitation</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>oul — a breeze in chaos</span>
+        <nav aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/artists">Artists</a>
+          <a href="/spaces">Quiet Spaces</a>
+        </nav>
+        <span>© <span data-year>2026</span> oul</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
