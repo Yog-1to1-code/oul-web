@@ -8,5 +8,5 @@
     "noEmit": true,
     "isolatedModules": true
   },
-  "include": ["src", "functions", "worker", "vite.config.ts"]
+  "include": ["src", "functions", "vite.config.ts"]
 }

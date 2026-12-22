@@ -27,13 +27,11 @@ setting the env vars overrides the fallback completely, which is the
 recommended way to rotate the password. A successful sign-in sets a
 30-day `HttpOnly` session cookie.
 
-The same gate code also runs as a standalone Cloudflare Worker
-(`worker/index.ts` + `wrangler.toml`, static assets served through the
-`ASSETS` binding with `run_worker_first = true`): deploy with
-`npm run deploy:worker` (or Workers Builds: build `npm run build`,
-deploy `npx wrangler deploy`). Pages Functions and the Worker share
-`functions/gate.ts`/`functions/_lib.ts`, so behaviour is identical;
-pick whichever host you use — `oul.pages.dev` needs no change.
+The site deploys as a Cloudflare **Pages** project at
+`oul.pages.dev`. Pages Functions (`functions/`) are deployed together
+with the Pages build and execute on the Workers runtime, so the gate
+is Workers-backed server code served from the same `oul.pages.dev`
+domain — no separate Worker deployment or `workers.dev` subdomain.
 
 Note: the backend only runs on Cloudflare (or `wrangler dev` /
 `wrangler pages dev`), not under `npm run dev` / `vite preview` —
@@ -49,7 +47,7 @@ npm run dev
 ## Build
 
 ```bash
-npm run build   # type-checks, then emits dist/
+npm run build   # emits dist/  (npm run typecheck checks types separately)
 npm run preview # serves dist/ locally
 ```
 
@@ -61,6 +59,12 @@ HTML (raw, unstyled):
 
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
+
+Deployed URL: `https://oul.pages.dev` (the Pages project named `oul`;
+its `pages.dev` subdomain is assigned by Cloudflare from the project
+name). The `functions/` gate deploys with the same Pages project, so
+`oul.pages.dev/gate` and the gated site are Workers-backed at the same
+address. Pushes to `main` trigger a redeploy automatically.
 
 No environment variables required. Node 20.19+ is required by Vite 7;
 `.nvmrc` (22) and the `engines` field in `package.json` pin this for
