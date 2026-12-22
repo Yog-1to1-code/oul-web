@@ -10,6 +10,35 @@ Pages:
 - `/artists` — the Artist Covenant (letter) + invite request form
 - `/spaces` — oul Space overview for independent cafés + enquiry form
 
+## Private gate (Cloudflare Pages Functions)
+
+The whole site sits behind a black sign-in page at `/gate`
+(`functions/_middleware.ts` redirects every unauthenticated route —
+pages and assets — there; `functions/gate.ts` renders the page, just an
+email box, a password box, and an enter button on `#000000`, no logo).
+All responses carry `X-Robots-Tag: noindex, nofollow`, every page has a
+`noindex` meta tag, and `robots.txt` disallows all crawlers.
+
+Credentials are read from Pages environment variables when set —
+`GATE_EMAIL` and `GATE_PASSWORD` (Settings → Environment variables).
+If they are unset, SHA-256 hashes committed in `functions/_lib.ts` are
+used as a fallback (plaintext credentials never live in this repo);
+setting the env vars overrides the fallback completely, which is the
+recommended way to rotate the password. A successful sign-in sets a
+30-day `HttpOnly` session cookie.
+
+The same gate code also runs as a standalone Cloudflare Worker
+(`worker/index.ts` + `wrangler.toml`, static assets served through the
+`ASSETS` binding with `run_worker_first = true`): deploy with
+`npm run deploy:worker` (or Workers Builds: build `npm run build`,
+deploy `npx wrangler deploy`). Pages Functions and the Worker share
+`functions/gate.ts`/`functions/_lib.ts`, so behaviour is identical;
+pick whichever host you use — `oul.pages.dev` needs no change.
+
+Note: the backend only runs on Cloudflare (or `wrangler dev` /
+`wrangler pages dev`), not under `npm run dev` / `vite preview` —
+locally the site is ungated.
+
 ## Develop
 
 ```bash
